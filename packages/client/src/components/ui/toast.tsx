@@ -90,12 +90,12 @@ export const Toast = ({
       <Alert
         className={cn(
           toastAlertVariants({ variant }),
-          'duration-300',
+          'duration-300 motion-reduce:animate-none motion-reduce:transition-none',
           isLeaving
             ? 'animate-out slide-out-to-top-2 fade-out'
             : 'animate-in slide-in-from-top-2 fade-in'
         )}>
-        <Icon className="h-5 w-5 shrink-0" />
+        <Icon aria-hidden="true" className="h-5 w-5 shrink-0" />
         <AlertDescription className="min-w-0 flex-1 text-inherit font-medium leading-6 [&_p]:leading-relaxed">
           {message}
         </AlertDescription>
