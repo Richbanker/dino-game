@@ -90,18 +90,35 @@ describe('DinoGameAssets', () => {
     const assets = new DinoGameAssets(factory)
     const loadPromise = assets.load()
 
-    expect(records.length).toBeGreaterThan(1)
+    const ground = records.find(record => record.image === assets.getSnapshot().groundImg)!
+    expect(ground).toBeDefined()
 
-    for (let i = 1; i < records.length; i++) {
-      records[i].triggerLoad()
+    for (const record of records) {
+      if (record !== ground) record.triggerLoad()
     }
 
     expect(assets.status).toBe('loading')
     expect(assets.isReady()).toBe(false)
 
-    records[0].triggerLoad()
+    ground.triggerLoad()
     await expect(loadPromise).resolves.toBeUndefined()
     expect(assets.status).toBe('ready')
+  })
+
+  it('переходит в error при ошибке загрузки земли', async () => {
+    const { factory, records } = createImageFactory()
+    const onAssetError = jest.fn()
+    const assets = new DinoGameAssets(factory, { onAssetError })
+
+    const loadPromise = assets.load()
+    const ground = records.find(record => record.image === assets.getSnapshot().groundImg)!
+    expect(ground).toBeDefined()
+    ground.triggerError()
+
+    await expect(loadPromise).rejects.toThrow('Failed to load asset')
+    expect(assets.status).toBe('error')
+    expect(assets.hasError()).toBe(true)
+    expect(onAssetError).toHaveBeenCalledTimes(1)
   })
 
   it('переходит в error при ошибке загрузки', async () => {
