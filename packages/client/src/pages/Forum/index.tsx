@@ -80,14 +80,17 @@ export const ForumPage = () => {
 
     const authorId = user.id ? parseInt(user.id, 10) : 1
 
-    await dispatch(
+    const submittedComment = newComment
+    const result = await dispatch(
       createCommentThunk({
-        content: newComment,
+        content: submittedComment,
         author_id: String(authorId),
         topic_id: selectedTopic.id,
       })
     )
-    setNewComment('')
+    if (createCommentThunk.fulfilled.match(result)) {
+      setNewComment(current => (current === submittedComment ? '' : current))
+    }
   }
 
   const handleToggleReaction = (commentId: number, emoji: string) => {
