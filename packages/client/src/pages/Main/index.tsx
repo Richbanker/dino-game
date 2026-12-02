@@ -18,18 +18,21 @@ export const MainPage = () => {
   const [shareToastKey, setShareToastKey] = useState(0)
 
   const handleShare = async () => {
-    setShareToastKey(currentValue => currentValue + 1)
-    setIsShareToastOpen(true)
+    setIsShareToastOpen(false)
 
     const shareUrl = window.location.origin
     setIsLoading(true)
 
     try {
-      await share({
+      const shared = await share({
         title: 'Увлекательный Dino Runner от CodeStorm',
         text: 'Беги, прыгай и попробуй побить рекорд в Dino Runner',
         url: shareUrl,
       })
+      if (shared) {
+        setShareToastKey(currentValue => currentValue + 1)
+        setIsShareToastOpen(true)
+      }
     } finally {
       setIsLoading(false)
     }
