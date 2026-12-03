@@ -101,10 +101,6 @@ export class DinoGameRenderer {
 
       ctx.drawImage(
         assets.cloudSprite,
-        0,
-        0,
-        assets.cloudSprite.width * this.scale,
-        assets.cloudSprite.height * this.scale,
         cloud.position.x,
         cloud.position.y,
         width,
