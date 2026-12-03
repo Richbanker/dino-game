@@ -74,6 +74,25 @@ function createAssets(): DinoGameAssetsView {
 }
 
 describe('DinoGameRenderer', () => {
+  it('рисует облако целиком, масштабируя только область назначения', () => {
+    const ctx = createMockCtx()
+    const renderer = new DinoGameRenderer(ctx)
+    const assets = createAssets()
+    const cloudSprite = new Image(92, 27)
+
+    renderer.render({
+      state: {
+        ...createState(),
+        clouds: [{ position: { x: 100, y: 30 }, width: 92, height: 27, scale: 5 }],
+      },
+      theme: DINO_GAME_LIGHT_THEME,
+      assets: { ...assets, cloudSprite, isCloudSpriteReady: true },
+      showStartHint: false,
+    })
+
+    expect(ctx.drawImage).toHaveBeenCalledWith(cloudSprite, 100, 30, 460, 135)
+  })
+
   it('не падает, если ассеты еще не загружены', () => {
     const renderer = new DinoGameRenderer(createMockCtx())
 
