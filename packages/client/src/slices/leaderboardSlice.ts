@@ -90,7 +90,20 @@ const loadLeaderboardSnapshot = (): LeaderboardSnapshot | null => {
       return null
     }
 
-    return JSON.parse(raw) as LeaderboardSnapshot
+    const snapshot = JSON.parse(raw) as LeaderboardSnapshot | null
+    if (!snapshot || !Array.isArray(snapshot.entries)) {
+      return null
+    }
+
+    const valid = snapshot.entries.every(
+      entry =>
+        entry?.data &&
+        typeof entry.data.name === 'string' &&
+        typeof entry.data.score === 'number' &&
+        Number.isFinite(entry.data.score)
+    )
+
+    return valid ? snapshot : null
   } catch (error) {
     return null
   }
