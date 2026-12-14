@@ -10,6 +10,7 @@ import { IS_PORTFOLIO_DEMO } from '@/config/demoMode'
 import { share } from '@/lib/share'
 import { selectUser } from '@/slices/userSlice'
 import { useSelector } from '@/store'
+import '../../styles/DinoGame.css'
 
 export const MainPage = () => {
   const user = useSelector(selectUser)
@@ -33,6 +34,68 @@ export const MainPage = () => {
     } finally {
       setIsLoading(false)
     }
+  }
+
+  if (IS_PORTFOLIO_DEMO) {
+    return (
+      <WrapperContent className="dino-landing">
+        <PageMeta title="Dino Game" description="Игра Dino Runner" />
+        <section className="dino-landing__hero" aria-labelledby="dino-demo-title">
+          <div className="dino-landing__intro">
+            <p className="dino-arcade__tag">CodeStorm / Аркада 01</p>
+            <h1 id="dino-demo-title">Dino Game</h1>
+            <p className="dino-landing__description">
+              Пробеги как можно дальше. Перепрыгивай кактусы и попробуй улучшить свой результат.
+            </p>
+            <div className="dino-landing__actions">
+              <Button size="lg" className="dino-arcade__primary" asChild>
+                <Link to="/game">Играть</Link>
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="dino-arcade__secondary"
+                onClick={handleShare}
+                disabled={isLoading}>
+                <Share2 className="h-4 w-4" aria-hidden="true" />
+                {isLoading ? 'Загрузка...' : 'Поделиться игрой'}
+              </Button>
+            </div>
+          </div>
+          <svg
+            className="dino-landing__art"
+            viewBox="0 0 176 112"
+            aria-hidden="true"
+            focusable="false"
+            shapeRendering="crispEdges">
+            <path fill="#efb769" d="M108 12h26v26h-26z" />
+            <path fill="#573e61" d="M0 94h22V80h13V64h13V52h12v12h14v16h16v14h23V80h12V62h12V49h12v14h12v16h15v33H0z" />
+            <path fill="#e1edaf" d="M24 71h8v9h9v-9h9v-9h9v-9h22v20h-13v8H58v13h-7v-8h-7v8h-7V84H24z" />
+            <path fill="#272131" d="M73 57h4v4h-4z" />
+            <path fill="#e1edaf" d="M136 73h7v10h6V70h7v24h-7v-5h-13zM10 96h154v3H10z" />
+          </svg>
+        </section>
+
+        <section className="dino-landing__notes" aria-labelledby="dino-demo-controls">
+          <div>
+            <h2 id="dino-demo-controls">Управление</h2>
+            <p><kbd>Пробел</kbd> или <kbd>↑</kbd>, клик или касание игрового поля.</p>
+          </div>
+          <div>
+            <h2>Портфолио-демо</h2>
+            <p>Командный Canvas-проект. Игра доступна без входа; профиль, форум и лидерборд не работают в демо.</p>
+          </div>
+        </section>
+
+        <Toast
+          key={shareToastKey}
+          open={isShareToastOpen}
+          onOpenChange={setIsShareToastOpen}
+          message="Спасибо что поделились игрой!"
+          variant="success"
+        />
+      </WrapperContent>
+    )
   }
 
   return (

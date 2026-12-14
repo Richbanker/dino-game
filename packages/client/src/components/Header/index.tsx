@@ -30,7 +30,7 @@ export const Header = () => {
   }
 
   return (
-    <header className="border-b bg-background">
+    <header className={IS_PORTFOLIO_DEMO ? 'dino-arcade-header border-b bg-background' : 'border-b bg-background'}>
       <div className="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-4">
         <div className="flex items-center gap-10">
           <Link to={ROUTES.HOME} className="shrink-0 text-xl font-bold text-foreground">
