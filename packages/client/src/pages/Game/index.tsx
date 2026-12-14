@@ -9,6 +9,7 @@ import {
 } from '@/slices/gameSlice'
 import { WrapperContent } from '@/components/WrapperContent'
 import { PageMeta } from '@/components/PageMeta'
+import { IS_PORTFOLIO_DEMO } from '@/config/demoMode'
 import { StartScreen } from './StartScreen'
 import { GameOverScreen } from './GameOverScreen'
 import { PlayingView } from './PlayingView'
@@ -53,13 +54,17 @@ export const GamePage = () => {
       <PageMeta title="Dino Game" description="Дино" />
 
       {/* Общий контейнер для игры и кнопки Fullscreen */}
-      <div ref={pageRef} className="dino-page relative group">
+      <div ref={pageRef} className={IS_PORTFOLIO_DEMO ? 'dino-page dino-arcade relative group' : 'dino-page relative group'}>
         <Button
           type="button"
           variant="outline"
           size="sm"
           onClick={handleFullscreenClick}
-          className="absolute top-6 left-1/2 -translate-x-1/2 z-10 gap-2 text-sm p-6 bg-border text-muted-foreground">
+          className={
+            IS_PORTFOLIO_DEMO
+              ? 'dino-arcade__fullscreen'
+              : 'absolute top-6 left-1/2 -translate-x-1/2 z-10 gap-2 text-sm p-6 bg-border text-muted-foreground'
+          }>
           {isFullscreen ? (
             <>
               <Minimize className="h-4 w-4" />
