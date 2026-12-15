@@ -81,7 +81,9 @@ export const LeaderboardPage = () => {
             : 'w-full border-zinc-200 bg-white text-zinc-900'
         }>
         <CardHeader>
-          <CardTitle className="text-center text-3xl">Таблица лидеров</CardTitle>
+          <CardTitle id="leaderboard-title" className="text-center text-3xl">
+            Таблица лидеров
+          </CardTitle>
         </CardHeader>
 
         <CardContent className="space-y-6">
@@ -118,60 +120,56 @@ export const LeaderboardPage = () => {
                   ? 'overflow-hidden rounded-md border border-slate-700 bg-slate-800'
                   : 'overflow-hidden rounded-md border border-zinc-200 bg-zinc-50'
               }>
-              <div className="overflow-hidden rounded-md border">
-                <Table>
-                  <TableHeader>
-                    <TableRow
-                      className={
-                        isDarkMode
-                          ? 'bg-slate-700 hover:bg-slate-700'
-                          : 'bg-zinc-100 hover:bg-zinc-100'
-                      }>
-                      <TableHead className="w-[80px]">#</TableHead>
-                      <TableHead>Игрок</TableHead>
-                      <TableHead className="w-[120px] text-right">Счёт</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                </Table>
+              <Table aria-labelledby="leaderboard-title" containerClassName="max-h-[500px]">
+                <TableHeader
+                  className={isDarkMode ? 'sticky top-0 bg-slate-700' : 'sticky top-0 bg-zinc-100'}>
+                  <TableRow
+                    className={
+                      isDarkMode
+                        ? 'bg-slate-700 hover:bg-slate-700'
+                        : 'bg-zinc-100 hover:bg-zinc-100'
+                    }>
+                    <TableHead scope="col" className="w-[80px]">
+                      Место
+                    </TableHead>
+                    <TableHead scope="col">Игрок</TableHead>
+                    <TableHead scope="col" className="w-[120px] text-right">
+                      Счёт
+                    </TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {entries.map((entry, index) => {
+                    const isCurrentPlayer =
+                      normalizePlayerName(entry.data.name) === currentPlayerName
 
-                <div className="max-h-[500px] overflow-y-auto">
-                  <Table>
-                    <TableBody>
-                      {entries.map((entry, index) => {
-                        const isCurrentPlayer =
-                          normalizePlayerName(entry.data.name) === currentPlayerName
+                    const rowNumber = index + 1
 
-                        const rowNumber = index + 1
+                    return (
+                      <TableRow
+                        key={rowNumber}
+                        className={
+                          isCurrentPlayer
+                            ? isDarkMode
+                              ? 'bg-blue-900/40 font-semibold'
+                              : 'bg-blue-100 font-semibold'
+                            : isDarkMode
+                            ? 'hover:bg-slate-700/60'
+                            : 'hover:bg-zinc-100'
+                        }>
+                        <TableCell className="w-[80px]">{rowNumber}</TableCell>
 
-                        return (
-                          <TableRow
-                            key={rowNumber}
-                            className={
-                              isCurrentPlayer
-                                ? isDarkMode
-                                  ? 'bg-blue-900/40 font-semibold'
-                                  : 'bg-blue-100 font-semibold'
-                                : isDarkMode
-                                ? 'hover:bg-slate-700/60'
-                                : 'hover:bg-zinc-100'
-                            }>
-                            <TableCell className="w-[80px]">{rowNumber}</TableCell>
+                        <TableCell>
+                          {entry.data.name}
+                          {isCurrentPlayer && <span className="ml-2 text-blue-400">★</span>}
+                        </TableCell>
 
-                            <TableCell>
-                              {entry.data.name}
-                              {isCurrentPlayer && <span className="ml-2 text-blue-400">★</span>}
-                            </TableCell>
-
-                            <TableCell className="w-[120px] text-right">
-                              {entry.data.score}
-                            </TableCell>
-                          </TableRow>
-                        )
-                      })}
-                    </TableBody>
-                  </Table>
-                </div>
-              </div>
+                        <TableCell className="w-[120px] text-right">{entry.data.score}</TableCell>
+                      </TableRow>
+                    )
+                  })}
+                </TableBody>
+              </Table>
             </div>
           )}
 
