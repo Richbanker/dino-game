@@ -9,7 +9,7 @@ export const StartScreen = ({ onStart }: StartScreenProps) => {
     <div className="dino-screen dino-screen--start">
       <h2 className="dino-screen__title">Дино</h2>
       <p className="dino-screen__text">
-        Избегай кактусов, нажимай Пробел или кликай, чтобы прыгать.
+        Перепрыгивай через кактусы: коснись игрового поля, кликни по нему или нажми пробел.
       </p>
       <Button size="lg" onClick={onStart} className="dino-screen__action">
         Начать
